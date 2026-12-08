@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuvemGo | Ingeniería Web, Landing Pages e IA de Alto Impacto</title>
+  <meta name="description" content="Agencia de ingeniería web, diseño digital, tiendas online, sistemas a medida y automatización con IA. Operación ejecutiva en Brasil y Europa." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NuvemGo | Ingeniería Web, Landing Pages e IA de Alto Impacto" />
+  <meta property="og:description" content="Arquitectura digital de alto rendimiento diseñada para escalar ventas. Operación en Brasil y Europa." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #050A14;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Grade Tecnológica Sutil */
+    .bg-tech-grid {
+      background-size: 42px 42px;
+      background-image:
+        linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 82, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* ==================== ANIMAÇÕES MODERNAS ==================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes arrowSlide {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(2.5px, -2.5px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    .animate-gradient-text {
+      background-size: 200% 200%;
+      animation: gradientFlow 5s ease infinite;
+    }
+
+    .logo-group:hover .logo-arrow {
+      animation: arrowSlide 0.6s ease-in-out;
+    }
+
+    /* Efeito Spotlight / Glow nos Cards */
+    .card-spotlight {
+      position: relative;
+      background: linear-gradient(145deg, rgba(11, 19, 36, 0.90), rgba(7, 13, 26, 0.94));
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 210, 255, 0.16);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .card-spotlight:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 210, 255, 0.65);
+      box-shadow: 0 14px 36px -10px rgba(0, 210, 255, 0.28),
+                  0 0 22px -5px rgba(0, 82, 255, 0.3);
+    }
+
+    .card-spotlight:hover .card-icon-box {
+      transform: scale(1.08) rotate(-3deg);
+      border-color: rgba(0, 210, 255, 0.6);
+      background-color: rgba(0, 210, 255, 0.15);
+    }
+
+    .card-icon-box {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  background-color 0.35s ease;
+    }
+
+    /* Botão Principal CTA - Contraste Máximo WCAG AAA (#00D2FF + #050A14) */
+    .btn-cta-primary {
+      background-color: #00D2FF;
+      color: #050A14;
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(0, 210, 255, 0.35);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-cta-primary:hover {
+      background-color: #33DCFF;
+      color: #050A14;
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0, 210, 255, 0.65);
+    }
+
+    /* Botão Secundário Escuro (#0F1E36 + borda #00D2FF + texto #FFFFFF) */
+    .btn-cta-secondary {
+      background-color: #0F1E36;
+      border: 1px solid #00D2FF;
+      color: #FFFFFF;
+      font-weight: 600;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-cta-secondary:hover {
+      background-color: #15294A;
+      border-color: #66E3FF;
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(0, 210, 255, 0.28);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#00D2FF] selection:text-[#050A14]">
+
+  <!-- ==================== CANVAS INTERATIVO DE FUNDO (JAVASCRIPT) ==================== -->
+  <canvas id="bg-interactive-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- ==================== NAVBAR GLASSMORPHISM ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#050A14]/85 backdrop-blur-md border-b border-[#00D2FF]/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- LOGO EXATA DA IMAGEM ENVIADA -->
+      <a href="#inicio" class="logo-group inline-flex items-center gap-3 select-none focus:outline-none">
+        <img src="logo-nuvemgo.png" alt="NuvemGo" class="h-10 w-auto rounded-md bg-white px-2 py-0.5 hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+        
+        <div class="inline-flex items-center gap-2.5">
+          <svg width="48" height="36" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ngLogoGrad" x1="10" y1="75" x2="108" y2="15" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0044FF" />
+                <stop offset="55%" stop-color="#0088FF" />
+                <stop offset="100%" stop-color="#00D8FF" />
+              </linearGradient>
+            </defs>
+            <path d="M27 73H25C13.9543 73 5 64.0457 5 53C5 43.1645 12.1003 34.9883 21.4648 33.3143C24.5138 18.8548 37.3457 8 52.7 8C68.6789 8 81.912 19.7495 84.2471 35.0686" stroke="url(#ngLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M47 73H84C96.7025 73 107 62.7025 107 50C107 45.7 105.8 41.7 103.8 38.2" stroke="url(#ngLogoGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="logo-arrow">
+              <path d="M22 72C42 63 63 48 86 28" stroke="url(#ngLogoGrad)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M74 17L105 18L98 48L74 17Z" fill="url(#ngLogoGrad)"/>
+            </g>
+          </svg>
+
+          <span class="text-[26px] font-bold tracking-tight leading-none flex items-baseline">
+            <span class="text-white">nuvem</span><span class="bg-gradient-to-r from-[#0052FF] to-[#00B8FF] bg-clip-text text-transparent font-extrabold">Go</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Links Exclusivos Desktop -->
+      <nav class="hidden md:flex items-center gap-7">
+        <a href="#inicio" data-i18n="nav.inicio" class="text-sm font-medium text-slate-200 hover:text-[#00D2FF] transition-colors">Inicio</a>
+        <a href="#sobre" data-i18n="nav.sobre" class="text-sm font-medium text-slate-200 hover:text-[#00D2FF] transition-colors">Nosotros</a>
+        <a href="#servicos" data-i18n="nav.servicos" class="text-sm font-medium text-slate-200 hover:text-[#00D2FF] transition-colors">Servicios</a>
+        <a href="#contato" data-i18n="nav.contato" class="text-sm font-medium text-slate-200 hover:text-[#00D2FF] transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Seletor de Idioma + CTA Desktop -->
+      <div class="hidden md:flex items-center gap-3.5">
+        <div class="inline-flex items-center bg-[#0B1324] border border-[#00D2FF]/25 rounded-full p-1">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-[#00D2FF] ml-2 mr-1"></i>
+          <button onclick="setLang('es')" id="btn-lang-es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer">ES</button>
+          <button onclick="setLang('pt')" id="btn-lang-pt" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer">PT</button>
+          <button onclick="setLang('en')" id="btn-lang-en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer">EN</button>
+        </div>
+
+        <a href="#contato" class="btn-cta-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm">
+          <span data-i18n="nav.cta">Iniciar Proyecto</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+        </a>
+      </div>
+
+      <!-- Botão Mobile -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-200 hover:text-[#00D2FF] hover:bg-[#0B1324]" aria-label="Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#050A14]/98 backdrop-blur-xl border-b border-[#00D2FF]/20 px-4 pt-3 pb-5 space-y-3">
+      <nav class="flex flex-col space-y-2">
+        <a href="#inicio" onclick="toggleMobileMenu()" data-i18n="nav.inicio" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Inicio</a>
+        <a href="#sobre" onclick="toggleMobileMenu()" data-i18n="nav.sobre" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Nosotros</a>
+        <a href="#servicos" onclick="toggleMobileMenu()" data-i18n="nav.servicos" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Servicios</a>
+        <a href="#contato" onclick="toggleMobileMenu()" data-i18n="nav.contato" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Contacto</a>
+      </nav>
+      <div class="pt-2.5 border-t border-slate-800 flex items-center justify-between">
+        <span class="text-xs text-slate-400 uppercase font-bold">Idioma</span>
+        <div class="inline-flex items-center bg-[#0B1324] border border-[#00D2FF]/25 rounded-full p-1">
+          <button onclick="setLang('es')" class="m-lang-btn px-3 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14]">ES</button>
+          <button onclick="setLang('pt')" class="m-lang-btn px-3 py-1 rounded-full text-xs font-bold text-slate-300">PT</button>
+          <button onclick="setLang('en')" class="m-lang-btn px-3 py-1 rounded-full text-xs font-bold text-slate-300">EN</button>
+        </div>
+      </div>
+      <a href="#contato" onclick="toggleMobileMenu()" class="btn-cta-primary w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm">
+        <span data-i18n="nav.cta">Iniciar Proyecto</span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="relative z-10 pb-12 lg:pb-16 overflow-hidden bg-tech-grid border-b border-[#00D2FF]/10" style="padding-top: 6.5rem;">
+    <!-- Ambient Glow Animado -->
+    <div class="animate-pulse-glow pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[620px] h-[340px] rounded-full bg-[#0052FF]/25 blur-[120px]"></div>
+    <div class="animate-pulse-glow pointer-events-none absolute top-24 right-0 w-[380px] h-[300px] rounded-full bg-[#00D2FF]/15 blur-[110px]" style="animation-delay: 2s;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal visible">
+      <!-- Badge Flutuante -->
+      <div class="animate-float inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B1324]/90 border border-[#00D2FF]/35 text-xs sm:text-sm font-medium text-[#00D2FF] mb-5 shadow-[0_0_20px_rgba(0,210,255,0.18)]">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#00D2FF]"></i>
+        <span data-i18n="hero.badge">Ingeniería Web • Diseño de Conversión • Automatización con IA</span>
+      </div>
+
+      <h1 class="max-w-4xl mx-auto text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+        <span data-i18n="hero.t1">Arquitectura digital de </span>
+        <span data-i18n="hero.tDestaque" class="animate-gradient-text bg-gradient-to-r from-[#0052FF] via-[#00D2FF] to-[#0066FF] bg-clip-text text-transparent">alto rendimiento</span>
+        <span data-i18n="hero.t2"> diseñada para escalar ventas.</span>
+      </h1>
+
+      <p data-i18n="hero.sub" class="max-w-2xl mx-auto mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+        Desarrollamos sitios institucionales, landing pages ultrarrápidas, e-commerce y ecosistemas inteligentes con IA y WhatsApp para empresas que exigen velocidad, estética superior y retorno medible.
+      </p>
+
+      <!-- CTAs Regionais de Alto Contraste com Ícone Original do WhatsApp -->
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="https://wa.me/5516992596306?text=Hola%20NuvemGo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20propuesta%20web." target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base">
+          <!-- Ícone Oficial WhatsApp -->
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+          </svg>
+          <span data-i18n="hero.ctaBR">Atención Brasil (WhatsApp)</span>
+        </a>
+
+        <a href="https://wa.me/34602055645?text=Hola%20NuvemGo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20propuesta%20web." target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base">
+          <!-- Ícone Oficial WhatsApp -->
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+          </svg>
+          <span data-i18n="hero.ctaES">Atención Europa / Intl</span>
+        </a>
+
+        <a href="#servicos" class="btn-cta-secondary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base">
+          <span data-i18n="hero.ctaSec">Explorar Soluciones</span>
+          <i data-lucide="arrow-down-right" class="w-5 h-5 text-[#00D2FF]"></i>
+        </a>
+      </div>
+
+      <!-- Métricas Compactas -->
+      <div class="mt-10 pt-7 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="p-4 rounded-2xl bg-[#0B1324]/75 border border-[#00D2FF]/15 backdrop-blur-sm hover:border-[#00D2FF]/45 transition-colors">
+          <div class="text-2xl sm:text-3xl font-extrabold text-[#00D2FF]">99/100</div>
+          <div data-i18n="hero.m1" class="mt-0.5 text-xs sm:text-sm text-slate-300 font-medium">Google PageSpeed & Core Web Vitals</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#0B1324]/75 border border-[#00D2FF]/15 backdrop-blur-sm hover:border-[#00D2FF]/45 transition-colors">
+          <div class="text-2xl sm:text-3xl font-extrabold text-[#00D2FF]">&lt; 0.8s</div>
+          <div data-i18n="hero.m2" class="mt-0.5 text-xs sm:text-sm text-slate-300 font-medium">Tiempo de Carga Ultrarrápido</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#0B1324]/75 border border-[#00D2FF]/15 backdrop-blur-sm hover:border-[#00D2FF]/45 transition-colors">
+          <div class="text-2xl sm:text-3xl font-extrabold text-[#00D2FF]">24/7</div>
+          <div data-i18n="hero.m3" class="mt-0.5 text-xs sm:text-sm text-slate-300 font-medium">Agentes de IA & Automatización</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTFÓLIO DE SERVIÇOS ==================== -->
+  <section id="servicos" class="relative z-10 py-12 lg:py-16 bg-[#050A14]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-10 reveal">
+        <span data-i18n="serv.eyebrow" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00D2FF]">Portafolio de Ingeniería & Conversión</span>
+        <h2 data-i18n="serv.titulo" class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Soluciones digitales construidas para liderar tu mercado</h2>
+        <p data-i18n="serv.sub" class="mt-2.5 text-sm sm:text-base text-slate-300">Combinamos diseño estratégico de alta conversión con infraestructura moderna y automatización inteligente.</p>
+      </div>
+
+      <!-- 1. CARRO-CHEFE -->
+      <div class="mb-12 reveal">
+        <div class="mb-5 border-l-4 border-[#00D2FF] pl-3.5">
+          <h3 data-i18n="serv.g1Titulo" class="text-lg sm:text-xl font-bold text-white">Soluciones Principales (Core)</h3>
+          <p data-i18n="serv.g1Sub" class="text-xs sm:text-sm text-slate-400 mt-0.5">Activos digitales de alto impacto creados para maximizar adquisición de clientes y ventas.</p>
+        </div>
+
+        <div id="grid-principais" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- 2. ECOSSISTEMA IA E SISTEMAS -->
+      <div class="reveal">
+        <div class="mb-5 border-l-4 border-[#0052FF] pl-3.5">
+          <h3 data-i18n="serv.g2Titulo" class="text-lg sm:text-xl font-bold text-white">Ecosistema de Automatización, IA y Sistemas</h3>
+          <p data-i18n="serv.g2Sub" class="text-xs sm:text-sm text-slate-400 mt-0.5">Tecnología escalable para integrar operaciones, atender 24/7 y multiplicar eficiencia.</p>
+        </div>
+
+        <div id="grid-ecossistema" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOBRE NUVEMGO ==================== -->
+  <section id="sobre" class="relative z-10 py-12 lg:py-16 bg-[#070D1A]/80 border-y border-[#00D2FF]/10 overflow-hidden">
+    <div class="animate-pulse-glow pointer-events-none absolute -bottom-24 left-10 w-[400px] h-[260px] rounded-full bg-[#0052FF]/15 blur-[110px]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <span data-i18n="sobre.eyebrow" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00D2FF]">Sobre NuvemGo</span>
+          <h2 data-i18n="sobre.titulo" class="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">Ingeniería de software con visión comercial y estándar internacional</h2>
+          <p data-i18n="sobre.d1" class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">NuvemGo nace con una premisa clara: tu presencia digital no debe ser solo un folleto estático, sino el motor principal de adquisición y eficiencia de tu empresa.</p>
+          <p data-i18n="sobre.d2" class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">Con operación directa en Brasil y España, unimos arquitectura web moderna (Next.js/React), diseño UX de alto contraste y automatización con Inteligencia Artificial para entregar proyectos rápidos, seguros y preparados para escalar.</p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="card-spotlight rounded-2xl p-5 flex items-start gap-4">
+            <div class="card-icon-box w-11 h-11 rounded-xl bg-[#0052FF]/20 border border-[#00D2FF]/30 flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-5 h-5 text-[#00D2FF]"></i>
+            </div>
+            <div>
+              <h3 data-i18n="sobre.p1t" class="text-base sm:text-lg font-bold text-white">Velocidad & SEO Técnico</h3>
+              <p data-i18n="sobre.p1d" class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">Renderizado SSR/SSG de última generación para posicionar en Google y ser citado por motores de IA.</p>
+            </div>
+          </div>
+
+          <div class="card-spotlight rounded-2xl p-5 flex items-start gap-4">
+            <div class="card-icon-box w-11 h-11 rounded-xl bg-[#0052FF]/20 border border-[#00D2FF]/30 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5 text-[#00D2FF]"></i>
+            </div>
+            <div>
+              <h3 data-i18n="sobre.p2t" class="text-base sm:text-lg font-bold text-white">Diseño Orientado a Conversión</h3>
+              <p data-i18n="sobre.p2d" class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">Cada sección, jerarquía visual y botón está diseñado para guiar al visitante hacia la acción.</p>
+            </div>
+          </div>
+
+          <div class="card-spotlight rounded-2xl p-5 flex items-start gap-4">
+            <div class="card-icon-box w-11 h-11 rounded-xl bg-[#0052FF]/20 border border-[#00D2FF]/30 flex items-center justify-center shrink-0">
+              <i data-lucide="cpu" class="w-5 h-5 text-[#00D2FF]"></i>
+            </div>
+            <div>
+              <h3 data-i18n="sobre.p3t" class="text-base sm:text-lg font-bold text-white">Inteligencia Aplicada</h3>
+              <p data-i18n="sobre.p3d" class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">Conectamos tu web con WhatsApp, CRM y agentes de IA para que ningún lead quede sin respuesta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="relative z-10 py-12 lg:py-16 bg-[#050A14]/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-8">
+        <span data-i18n="faq.eyebrow" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00D2FF]">Preguntas Frecuentes</span>
+        <h2 data-i18n="faq.titulo" class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Claridad técnica y comercial antes de empezar</h2>
+      </div>
+      <div id="faq-list" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTATO & CONVERSÃO ==================== -->
+  <section id="contato" class="relative z-10 py-12 lg:py-16 bg-[#070D1A]/85 border-t border-[#00D2FF]/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span data-i18n="cont.eyebrow" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#00D2FF]">Hablemos de tu Proyecto</span>
+        <h2 data-i18n="cont.titulo" class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Inicia una conversación directa con nuestro equipo</h2>
+        <p data-i18n="cont.sub" class="mt-2.5 text-sm sm:text-base text-slate-300">Elige tu canal regional de WhatsApp para respuesta inmediata o envíanos los detalles de tu proyecto.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Canais Diretos com Ícones Originais WhatsApp e Instagram -->
+        <div class="lg:col-span-5">
+          <div class="card-spotlight rounded-2xl p-6 sm:p-7">
+            <h3 data-i18n="cont.cardT" class="text-xl font-bold text-white">Atención Ejecutiva Directa</h3>
+            <p data-i18n="cont.cardD" class="mt-2 text-sm text-slate-300 leading-relaxed">Selecciona la unidad más conveniente según tu ubicación o mercado de operación.</p>
+
+            <div class="mt-6 space-y-3">
+              <a href="https://wa.me/5516992596306" target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm">
+                <!-- Ícone Oficial WhatsApp -->
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>WhatsApp Brasil (+55 16 99259-6306)</span>
+              </a>
+
+              <a href="https://wa.me/34602055645" target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm">
+                <!-- Ícone Oficial WhatsApp -->
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>WhatsApp Europa / ES (+34 602 055 645)</span>
+              </a>
+
+              <a href="https://www.instagram.com/nuvemgoweb/" target="_blank" rel="noopener noreferrer" class="btn-cta-secondary w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm">
+                <!-- Ícone Oficial Instagram -->
+                <svg class="w-5 h-5 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Instagram (@nuvemgoweb)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário Blindado -->
+        <div class="lg:col-span-7">
+          <form onsubmit="enviarFormulario(event)" novalidate class="card-spotlight rounded-2xl p-6 sm:p-8 space-y-4">
+            <h3 data-i18n="form.titulo" class="text-xl font-bold text-white">Solicitar Presupuesto a Medida</h3>
+
+            <!-- Honeypot oculto -->
+            <input type="text" id="hp_field" name="website_url_check" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="form.nomeL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nombre completo *</label>
+                <input id="f-nome" type="text" required placeholder="Carlos Mendoza" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+              </div>
+              <div>
+                <label data-i18n="form.emailL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Correo electrónico *</label>
+                <input id="f-email" type="email" required placeholder="carlos@empresa.com" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="form.whatsL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp / Teléfono *</label>
+                <input id="f-whats" type="tel" required placeholder="+34 600 000 000 / +55 16 99999-9999" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+              </div>
+              <div>
+                <label data-i18n="form.servL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Solución de interés</label>
+                <select id="f-serv" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white focus:outline-none focus:border-[#00D2FF]">
+                  <option>Sitios Institucionales & Landing Pages</option>
+                  <option>Tiendas Online (E-commerce)</option>
+                  <option>Menús Digitales & Catálogos</option>
+                  <option>Agentes de IA & Chatbot WhatsApp 24/7</option>
+                  <option>Integraciones & Automatización (n8n / Make)</option>
+                  <option>Sistemas Web a Medida / Apps / BI</option>
+                  <option>Performance, SEO Técnico & Mantenimiento</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label data-i18n="form.msgL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Detalles del proyecto *</label>
+              <textarea id="f-msg" rows="2" required placeholder="Objetivos, plazos o referencias..." class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]"></textarea>
+            </div>
+
+            <div>
+              <span data-i18n="form.destL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Enviar solicitud a la unidad:</span>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="dest-es" onclick="setDestino('ES')" class="py-2 px-4 rounded-xl text-xs sm:text-sm font-bold border bg-[#00D2FF]/20 border-[#00D2FF] text-white cursor-pointer">Europa / Intl (ES)</button>
+                <button type="button" id="dest-br" onclick="setDestino('BR')" class="py-2 px-4 rounded-xl text-xs sm:text-sm font-bold border bg-[#050A14] border-slate-700 text-slate-400 hover:text-white cursor-pointer">Brasil (BR)</button>
+              </div>
+            </div>
+
+            <div id="form-feedback" class="hidden p-3 rounded-xl text-sm"></div>
+
+            <button type="submit" class="btn-cta-primary w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm sm:text-base cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4 stroke-[2.5]"></i>
+              <span data-i18n="form.btn">Enviar y Continuar en WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER EDITORIAL ==================== -->
+  <footer class="relative z-10 bg-[#040810]/95 border-t border-[#00D2FF]/15 text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+      <div class="pb-10 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2.5">
+            <svg width="42" height="32" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M27 73H25C13.9543 73 5 64.0457 5 53C5 43.1645 12.1003 34.9883 21.4648 33.3143C24.5138 18.8548 37.3457 8 52.7 8C68.6789 8 81.912 19.7495 84.2471 35.0686" stroke="url(#ngLogoGrad)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M47 73H84C96.7025 73 107 62.7025 107 50C107 45.7 105.8 41.7 103.8 38.2" stroke="url(#ngLogoGrad)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M22 72C42 63 63 48 86 28" stroke="url(#ngLogoGrad)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M74 17L105 18L98 48L74 17Z" fill="url(#ngLogoGrad)"/>
+            </svg>
+            <span class="text-2xl font-bold tracking-tight">
+              <span class="text-white">nuvem</span><span class="bg-gradient-to-r from-[#0052FF] to-[#00B8FF] bg-clip-text text-transparent font-extrabold">Go</span>
+            </span>
+          </div>
+          <h2 data-i18n="foot.chamada" class="mt-3 text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            ¿Listo para elevar el nivel tecnológico de tu empresa?
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href="https://wa.me/5516992596306" target="_blank" rel="noopener noreferrer" class="btn-cta-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm">
+            <!-- Ícone Oficial WhatsApp -->
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+            </svg>
+            <span>WhatsApp Brasil</span>
+          </a>
+          <a href="https://wa.me/34602055645" target="_blank" rel="noopener noreferrer" class="btn-cta-secondary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm">
+            <!-- Ícone Oficial WhatsApp -->
+            <svg class="w-4 h-4 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+            </svg>
+            <span>WhatsApp Europa</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-slate-800/80 text-sm">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Navegación</h3>
+          <ul class="space-y-2">
+            <li><a href="#inicio" data-i18n="nav.inicio" class="hover:text-[#00D2FF]">Inicio</a></li>
+            <li><a href="#sobre" data-i18n="nav.sobre" class="hover:text-[#00D2FF]">Nosotros</a></li>
+            <li><a href="#servicos" data-i18n="nav.servicos" class="hover:text-[#00D2FF]">Servicios</a></li>
+            <li><a href="#contato" data-i18n="nav.contato" class="hover:text-[#00D2FF]">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Canales Directos</h3>
+          <ul class="space-y-2.5">
+            <li>
+              <a href="https://wa.me/5516992596306" target="_blank" class="inline-flex items-center gap-2 hover:text-[#00D2FF]">
+                <svg class="w-4 h-4 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>BR: +55 16 99259-6306</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/34602055645" target="_blank" class="inline-flex items-center gap-2 hover:text-[#00D2FF]">
+                <svg class="w-4 h-4 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>ES: +34 602 055 645</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/nuvemgoweb/" target="_blank" class="inline-flex items-center gap-2 hover:text-[#00D2FF]">
+                <svg class="w-4 h-4 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Instagram: @nuvemgoweb</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Legal & Compliance</h3>
+          <ul class="space-y-2">
+            <li><button onclick="abrirModalLegal('priv')" class="hover:text-[#00D2FF] cursor-pointer">Política de Privacidad (LGPD/GDPR)</button></li>
+            <li><button onclick="abrirModalLegal('termos')" class="hover:text-[#00D2FF] cursor-pointer">Términos de Uso</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Idioma</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setLang('es')" class="f-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer">ES</button>
+            <button onclick="setLang('pt')" class="f-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer">PT</button>
+            <button onclick="setLang('en')" class="f-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 NuvemGo. Todos los derechos reservados.</p>
+        <p>Dark Tech • WCAG AAA • LGPD / GDPR</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BANNER DE COOKIES (LGPD / GDPR) ==================== -->
+  <aside id="cookie-banner" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-50 bg-[#0B1324]/95 backdrop-blur-xl border border-[#00D2FF]/35 rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-[#0052FF]/20 border border-[#00D2FF]/30 flex items-center justify-center shrink-0">
+        <i data-lucide="cookie" class="w-4 h-4 text-[#00D2FF]"></i>
+      </div>
+      <div>
+        <p data-i18n="cookie.txt" class="text-xs text-slate-300 leading-relaxed">
+          Utilizamos cookies esenciales y analíticas para optimizar tu experiencia bajo normativas LGPD y GDPR.
+        </p>
+        <div class="mt-3 flex items-center gap-2.5">
+          <button onclick="fecharCookies()" data-i18n="cookie.aceitar" class="btn-cta-primary px-3.5 py-1.5 rounded-lg text-xs cursor-pointer">Aceptar Cookies</button>
+          <button onclick="fecharCookies()" data-i18n="cookie.recusar" class="btn-cta-secondary px-3.5 py-1.5 rounded-lg text-xs cursor-pointer">Rechazar</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL LEGAL ==================== -->
+  <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0B1324] border border-[#00D2FF]/30 rounded-2xl max-w-2xl w-full p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 id="modal-titulo" class="text-lg font-bold text-white">Política de Privacidad</h3>
+        <button onclick="fecharModalLegal()" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-corpo" class="mt-4 text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS E DICIONÁRIO TRILÍNGUE ==================== -->
+  <script>
+    /* ============================================================================
+       1. ANIMAÇÃO DE FUNDO INTERATIVA EM CANVAS (REDE NEURAL / CONSTELAÇÃO TECH)
+       ============================================================================ */
+    (function initInteractiveBackground() {
+      const canvas = document.getElementById('bg-interactive-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const mouse = {
+        x: null,
+        y: null,
+        radius: 170
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        criarParticulas();
+      });
+
+      let particulas = [];
+
+      class Particula {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.55;
+          this.vy = (Math.random() - 0.5) * 0.55;
+          this.size = Math.random() * 2 + 1.1;
+          this.isCyan = Math.random() > 0.35;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius && dist > 0) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              this.x -= (dx / dist) * force * 0.9;
+              this.y -= (dy / dist) * force * 0.9;
+            }
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.isCyan
+            ? 'rgba(0, 210, 255, 0.72)'
+            : 'rgba(0, 82, 255, 0.85)';
+          ctx.fill();
+        }
+      }
+
+      function criarParticulas() {
+        particulas = [];
+        const qtd = Math.min(85, Math.floor((width * height) / 16500));
+        for (let i = 0; i < qtd; i++) {
+          particulas.push(new Particula());
+        }
+      }
+
+      function animar() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (mouse.x !== null && mouse.y !== null) {
+          const glow = ctx.createRadialGradient(
+            mouse.x, mouse.y, 0,
+            mouse.x, mouse.y, mouse.radius * 1.15
+          );
+          glow.addColorStop(0, 'rgba(0, 210, 255, 0.11)');
+          glow.addColorStop(0.5, 'rgba(0, 82, 255, 0.04)');
+          glow.addColorStop(1, 'rgba(5, 10, 20, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        for (let i = 0; i < particulas.length; i++) {
+          const p1 = particulas[i];
+          p1.update();
+          p1.draw();
+
+          for (let j = i + 1; j < particulas.length; j++) {
+            const p2 = particulas[j];
+            const dx = p1.x - p2.x;
+            const dy = p1.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const maxDist = 135;
+
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.24;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0, 210, 255, ${alpha})`;
+              ctx.lineWidth = 0.85;
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dxm = p1.x - mouse.x;
+            const dym = p1.y - mouse.y;
+            const distMouse = Math.sqrt(dxm * dxm + dym * dym);
+
+            if (distMouse < mouse.radius) {
+              const alphaMouse = (1 - distMouse / mouse.radius) * 0.55;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0, 210, 255, ${alphaMouse})`;
+              ctx.lineWidth = 1.15;
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animar);
+      }
+
+      criarParticulas();
+      animar();
+    })();
+
+    /* ============================================================================
+       2. SVG OFICIAL DO WHATSAPP PARA OS CARDS DINÂMICOS
+       ============================================================================ */
+    const WHATSAPP_SVG_DARK = `<svg class="w-4 h-4 fill-[#050A14] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
+    const WHATSAPP_SVG_CYAN = `<svg class="w-4 h-4 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
+
+    /* ============================================================================
+       3. DICIONÁRIO TRILÍNGUE (ES PADRÃO, PT, EN) E INTERAÇÕES DA PÁGINA
+       ============================================================================ */
+    let idiomaAtual = 'es';
+    let unidadeDestino = 'ES';
+
+    const DADOS = {
+      es: {
+        'nav.inicio': 'Inicio', 'nav.sobre': 'Nosotros', 'nav.servicos': 'Servicios', 'nav.contato': 'Contacto', 'nav.cta': 'Iniciar Proyecto',
+        'hero.badge': 'Ingeniería Web • Diseño de Conversión • Automatización con IA',
+        'hero.t1': 'Arquitectura digital de ', 'hero.tDestaque': 'alto rendimiento', 'hero.t2': ' diseñada para escalar ventas.',
+        'hero.sub': 'Desarrollamos sitios institucionales, landing pages ultrarrápidas, e-commerce y ecosistemas inteligentes con IA y WhatsApp para empresas que exigen velocidad, estética superior y retorno medible.',
+        'hero.ctaBR': 'Atención Brasil (WhatsApp)', 'hero.ctaES': 'Atención Europa / Intl', 'hero.ctaSec': 'Explorar Soluciones',
+        'hero.m1': 'Google PageSpeed & Core Web Vitals', 'hero.m2': 'Tiempo de Carga Ultrarrápido', 'hero.m3': 'Agentes de IA & Automatización',
+        'serv.eyebrow': 'Portafolio de Ingeniería & Conversión',
+        'serv.titulo': 'Soluciones digitales construidas para liderar tu mercado',
+        'serv.sub': 'Combinamos diseño estratégico de alta conversión con infraestructura moderna y automatización inteligente.',
+        'serv.g1Titulo': 'Soluciones Principales (Core)', 'serv.g1Sub': 'Activos digitales de alto impacto creados para maximizar adquisición de clientes y ventas.',
+        'serv.g2Titulo': 'Ecosistema de Automatización, IA y Sistemas', 'serv.g2Sub': 'Tecnología escalable para integrar operaciones, atender 24/7 y multiplicar eficiencia.',
+        'sobre.eyebrow': 'Sobre NuvemGo', 'sobre.titulo': 'Ingeniería de software con visión comercial y estándar internacional',
+        'sobre.d1': 'NuvemGo nace con una premisa clara: tu presencia digital no debe ser solo un folleto estático, sino el motor principal de adquisición y eficiencia de tu empresa.',
+        'sobre.d2': 'Con operación directa en Brasil y España, unimos arquitectura web moderna (Next.js/React), diseño UX de alto contraste y automatización con Inteligencia Artificial.',
+        'sobre.p1t': 'Velocidad & SEO Técnico', 'sobre.p1d': 'Renderizado SSR/SSG de última generación para posicionar en Google y ser citado por motores de IA.',
+        'sobre.p2t': 'Diseño Orientado a Conversión', 'sobre.p2d': 'Cada sección, jerarquía visual y botón está diseñado para guiar al visitante hacia la acción.',
+        'sobre.p3t': 'Inteligencia Aplicada', 'sobre.p3d': 'Conectamos tu web con WhatsApp, CRM y agentes de IA para que ningún lead quede sin respuesta.',
+        'faq.eyebrow': 'Preguntas Frecuentes', 'faq.titulo': 'Claridad técnica y comercial antes de empezar',
+        'cont.eyebrow': 'Hablemos de tu Proyecto', 'cont.titulo': 'Inicia una conversación directa con nuestro equipo',
+        'cont.sub': 'Elige tu canal regional de WhatsApp para respuesta inmediata o envíanos los detalles de tu proyecto.',
+        'cont.cardT': 'Atención Ejecutiva Directa', 'cont.cardD': 'Selecciona la unidad más conveniente según tu ubicación o mercado de operación.',
+        'form.titulo': 'Solicitar Presupuesto a Medida', 'form.nomeL': 'Nombre completo *', 'form.emailL': 'Correo electrónico *',
+        'form.whatsL': 'WhatsApp / Teléfono *', 'form.servL': 'Solución de interés', 'form.msgL': 'Detalles del proyecto *',
+        'form.destL': 'Enviar solicitud a la unidad:', 'form.btn': 'Enviar y Continuar en WhatsApp',
+        'foot.chamada': '¿Listo para elevar el nivel tecnológico de tu empresa?',
+        'cookie.txt': 'Utilizamos cookies esenciales y analíticas para optimizar tu experiencia bajo normativas LGPD y GDPR.',
+        'cookie.aceitar': 'Aceptar Cookies', 'cookie.recusar': 'Rechazar',
+        principais: [
+          {
+            badge: 'MÁS SOLICITADO', icon: 'globe',
+            titulo: 'Sitios Institucionales & Landing Pages de Alta Conversión',
+            desc: 'Diseño exclusivo centrado en autoridad y conversión. Carga ultrarrápida, 100% responsive (mobile-first), optimizado para Google Ads y SEO.',
+            itens: ['Carga instantánea y máxima puntuación Core Web Vitals', 'Copywriting persuasivo y UX orientada a leads', 'Optimización nativa para Google Ads, SEO y GEO']
+          },
+          {
+            badge: 'VENTAS ONLINE', icon: 'shopping-bag',
+            titulo: 'Tiendas Online (E-commerce de Alto Rendimiento)',
+            desc: 'Plataformas robustas con checkout sin fricciones, cálculo automático de envíos, pasarelas de pago integradas y panel de gestión.',
+            itens: ['Checkout optimizado contra abandono de carrito', 'Pasarelas locales e internacionales integradas', 'Gestión centralizada de catálogo, stock y pedidos']
+          },
+          {
+            badge: 'CERO COMISIONES', icon: 'utensils-crossed',
+            titulo: 'Menús Digitales & Catálogos Interactivos',
+            desc: 'Tus clientes eligen productos y envían el pedido estructurado directo a tu WhatsApp sin pagar comisiones a aplicaciones.',
+            itens: ['Pedidos directos por WhatsApp con cálculo automático', 'Sin comisiones por venta ni intermediarios', 'Actualización rápida de precios y disponibilidad']
+          }
+        ],
+        ecossistema: [
+          { icon: 'bot', titulo: 'Agentes de IA & Chatbots de WhatsApp 24/7', desc: 'Atención inteligente entrenada con los datos de tu negocio para calificar leads y agendar reuniones automáticamente.' },
+          { icon: 'workflow', titulo: 'Integraciones & Automatización de Procesos', desc: 'Conexión vía APIs, n8n, Make y Zapier entre formularios, CRM y WhatsApp para eliminar tareas manuales.' },
+          { icon: 'code-2', titulo: 'Sistemas Web a Medida, Apps & Dashboards (BI)', desc: 'Plataformas personalizadas, reservas online, apps Android/iOS, paneles de indicadores y Micro-SaaS.' },
+          { icon: 'gauge', titulo: 'Performance, SEO Técnico & Mantenimiento', desc: 'Optimización de velocidad, analítica (GA4/GTM/Pixel) y planes mensuales de hosting gestionado, SSL y soporte.' }
+        ],
+        faqs: [
+          { p: '¿Cuál es el plazo de entrega de un Sitio Institucional o Landing Page?', r: 'Una Landing Page de Alta Conversión se entrega entre 5 y 10 días hábiles. Sitios completos o E-commerce toman entre 15 y 30 días hábiles.' },
+          { p: '¿Los sitios están optimizados para Google Ads y SEO?', r: 'Sí. Desarrollamos con arquitectura SSR/SSG, puntuaciones superiores a 95 en PageSpeed, Schema JSON-LD y Message Match para reducir tu costo por clic.' },
+          { p: '¿El código y el dominio pertenecen a mi empresa?', r: '100%. Al finalizar el proyecto, tu empresa posee la propiedad total del código fuente, activos y dominios.' }
+        ]
+      },
+      pt: {
+        'nav.inicio': 'Início', 'nav.sobre': 'Sobre', 'nav.servicos': 'Serviços', 'nav.contato': 'Contato', 'nav.cta': 'Iniciar Projeto',
+        'hero.badge': 'Engenharia Web • Design de Conversão • Automação com IA',
+        'hero.t1': 'Arquitetura digital de ', 'hero.tDestaque': 'alta performance', 'hero.t2': ' projetada para escalar vendas.',
+        'hero.sub': 'Desenvolvemos sites institucionais, landing pages ultrarrápidas, e-commerce e ecossistemas inteligentes com IA e WhatsApp para empresas que exigem velocidade, estética superior e retorno mensurável.',
+        'hero.ctaBR': 'Atendimento Brasil (WhatsApp)', 'hero.ctaES': 'Atendimento Europa / Intl', 'hero.ctaSec': 'Explorar Soluções',
+        'hero.m1': 'Google PageSpeed & Core Web Vitals', 'hero.m2': 'Carregamento Ultrarrápido', 'hero.m3': 'Agentes de IA & Automação',
+        'serv.eyebrow': 'Portfólio de Engenharia & Conversão',
+        'serv.titulo': 'Soluções digitais construídas para liderar o seu mercado',
+        'serv.sub': 'Unimos design estratégico de alta conversão com infraestrutura moderna e automação inteligente.',
+        'serv.g1Titulo': 'Carro-Chefe (Alta Conversão)', 'serv.g1Sub': 'Ativos digitais de alto impacto desenvolvidos para maximizar aquisição de clientes e vendas.',
+        'serv.g2Titulo': 'Ecossistema de Automação, IA e Sistemas', 'serv.g2Sub': 'Tecnologia escalável para integrar operações, atender 24/7 e multiplicar eficiência.',
+        'sobre.eyebrow': 'Sobre a NuvemGo', 'sobre.titulo': 'Engenharia de software com visão comercial e padrão internacional',
+        'sobre.d1': 'A NuvemGo nasceu com uma premissa clara: a presença digital da sua empresa não deve ser apenas um cartão de visitas estático, mas o principal motor de aquisição e eficiência.',
+        'sobre.d2': 'Com operação direta no Brasil e na Espanha, unimos arquitetura web moderna (Next.js/React), design UX de alto contraste e automação com Inteligência Artificial.',
+        'sobre.p1t': 'Velocidade & SEO Técnico', 'sobre.p1d': 'Renderização SSR/SSG de última geração para ranquear no Google e ser recomendado por IAs.',
+        'sobre.p2t': 'Design Orientado à Conversão', 'sobre.p2d': 'Cada seção, hierarquia visual e botão é projetado para conduzir o visitante à ação.',
+        'sobre.p3t': 'Inteligência Aplicada', 'sobre.p3d': 'Conectamos seu site ao WhatsApp, CRM e agentes de IA para nenhum lead ficar sem resposta.',
+        'faq.eyebrow': 'Perguntas Frequentes', 'faq.titulo': 'Clareza técnica e comercial antes de começarmos',
+        'cont.eyebrow': 'Fale Conosco', 'cont.titulo': 'Inicie uma conversa direta com nossa equipe',
+        'cont.sub': 'Escolha seu canal regional de WhatsApp para atendimento imediato ou envie os detalhes do projeto.',
+        'cont.cardT': 'Atendimento Executivo Direto', 'cont.cardD': 'Selecione a unidade mais conveniente de acordo com sua localização ou mercado de atuação.',
+        'form.titulo': 'Solicitar Orçamento Sob Medida', 'form.nomeL': 'Nome completo *', 'form.emailL': 'E-mail *',
+        'form.whatsL': 'WhatsApp / Telefone *', 'form.servL': 'Solução de interesse', 'form.msgL': 'Detalhes do projeto *',
+        'form.destL': 'Direcionar atendimento para:', 'form.btn': 'Enviar e Continuar no WhatsApp',
+        'foot.chamada': 'Pronto para elevar o nível tecnológico da sua empresa?',
+        'cookie.txt': 'Utilizamos cookies essenciais e analíticos para otimizar sua experiência em conformidade com a LGPD e GDPR.',
+        'cookie.aceitar': 'Aceitar Cookies', 'cookie.recusar': 'Recusar',
+        principais: [
+          {
+            badge: 'MAIS PROCURADO', icon: 'globe',
+            titulo: 'Sites Institucionais & Landing Pages de Alta Conversão',
+            desc: 'Design exclusivo focado em autoridade e conversão. Carregamento ultrarrápido, 100% responsivo (mobile-first), otimizado para Google Ads e SEO.',
+            itens: ['Carregamento instantâneo e nota máxima Core Web Vitals', 'Copywriting persuasivo e UX orientada a leads', 'Otimização nativa para Google Ads, SEO e GEO']
+          },
+          {
+            badge: 'VENDAS ONLINE', icon: 'shopping-bag',
+            titulo: 'Lojas Virtuais (E-commerce de Alta Performance)',
+            desc: 'Plataformas robustas com checkout otimizado, cálculo automático de frete, pagamentos integrados e painel de gestão completo.',
+            itens: ['Checkout sem atritos para reduzir abandono', 'Gateways nacionais e internacionais integrados', 'Gestão centralizada de catálogo, estoque e pedidos']
+          },
+          {
+            badge: 'ZERO TAXAS', icon: 'utensils-crossed',
+            titulo: 'Cardápios Digitais & Catálogos Interativos',
+            desc: 'Seus clientes montam o pedido e enviam direto no seu WhatsApp sem taxas de aplicativos.',
+            itens: ['Pedidos diretos no WhatsApp com cálculo automático', 'Sem comissões por venda ou intermediários', 'Atualização rápida de preços e disponibilidade']
+          }
+        ],
+        ecossistema: [
+          { icon: 'bot', titulo: 'Agentes de IA & Chatbots de WhatsApp 24/7', desc: 'Atendimento inteligente treinado com os dados do negócio para qualificar leads e agendar reuniões automaticamente.' },
+          { icon: 'workflow', titulo: 'Integrações & Automação de Processos', desc: 'Conexão via APIs, n8n, Make e Zapier entre formulários, CRM e WhatsApp para eliminar tarefas manuais.' },
+          { icon: 'code-2', titulo: 'Sistemas Web Sob Medida, Apps & Dashboards (BI)', desc: 'Plataformas personalizadas, sistemas de agendamento online, apps Android/iOS, painéis de indicadores e Micro-SaaS.' },
+          { icon: 'gauge', titulo: 'Performance, SEO Técnico & Sustentação', desc: 'Otimização de velocidade, rastreamento (GA4/GTM/Pixel) e planos mensais de hospedagem, SSL e manutenção.' }
+        ],
+        faqs: [
+          { p: 'Qual é o prazo de entrega de um Site Institucional ou Landing Page?', r: 'Uma Landing Page de Alta Conversão costuma ser entregue entre 5 e 10 dias úteis. Sites completos ou Lojas Virtuais levam de 15 a 30 dias úteis.' },
+          { p: 'Os sites são otimizados para Google Ads e SEO?', r: 'Sim. Desenvolvemos com arquitetura SSR/SSG, notas acima de 95 no PageSpeed, Schema JSON-LD e Message Match para reduzir o custo por clique.' },
+          { p: 'O código-fonte e o domínio pertencem à minha empresa?', r: '100%. Após a conclusão do projeto, sua empresa detém propriedade total sobre o código-fonte, ativos e domínios.' }
+        ]
+      },
+      en: {
+        'nav.inicio': 'Home', 'nav.sobre': 'About', 'nav.servicos': 'Services', 'nav.contato': 'Contact', 'nav.cta': 'Start a Project',
+        'hero.badge': 'Web Engineering • Conversion Design • AI Automation',
+        'hero.t1': 'High-performance ', 'hero.tDestaque': 'digital architecture', 'hero.t2': ' engineered to scale revenue.',
+        'hero.sub': 'We build institutional websites, ultra-fast landing pages, e-commerce stores, and intelligent AI & WhatsApp ecosystems for companies demanding speed, refined aesthetics, and measurable ROI.',
+        'hero.ctaBR': 'Brazil Desk (WhatsApp)', 'hero.ctaES': 'Europe / Intl Desk', 'hero.ctaSec': 'Explore Solutions',
+        'hero.m1': 'Google PageSpeed & Core Web Vitals', 'hero.m2': 'Ultra-Fast Load Time', 'hero.m3': 'AI Agents & Automation',
+        'serv.eyebrow': 'Engineering & Conversion Portfolio',
+        'serv.titulo': 'Digital solutions built to lead your market',
+        'serv.sub': 'We combine conversion-driven UX design with modern cloud infrastructure and intelligent automation.',
+        'serv.g1Titulo': 'Flagship Solutions (Core)', 'serv.g1Sub': 'High-impact digital assets crafted to maximize customer acquisition and sales.',
+        'serv.g2Titulo': 'AI Automation & Custom Systems Ecosystem', 'serv.g2Sub': 'Scalable technology to connect operations, serve 24/7, and multiply efficiency.',
+        'sobre.eyebrow': 'About NuvemGo', 'sobre.titulo': 'Software engineering with commercial vision and international standards',
+        'sobre.d1': 'NuvemGo was founded on a clear premise: your digital presence should never be a static brochure, but the primary engine of customer acquisition and efficiency.',
+        'sobre.d2': 'Operating directly in Brazil and Spain, we unite modern web architecture (Next.js/React), high-contrast UX design, and AI automation.',
+        'sobre.p1t': 'Speed & Technical SEO', 'sobre.p1d': 'Next-generation SSR/SSG rendering engineered to rank on Google and be cited by AI engines.',
+        'sobre.p2t': 'Conversion-Driven Design', 'sobre.p2d': 'Every section, visual hierarchy, and button is crafted to guide visitors toward engagement.',
+        'sobre.p3t': 'Applied Intelligence', 'sobre.p3d': 'We connect your website to WhatsApp, CRM, and AI agents so no lead goes unanswered.',
+        'faq.eyebrow': 'Frequently Asked Questions', 'faq.titulo': 'Technical and commercial clarity before we start',
+        'cont.eyebrow': 'Start a Conversation', 'cont.titulo': 'Connect directly with our engineering & strategy team',
+        'cont.sub': 'Choose your regional WhatsApp channel for immediate response or send us your project requirements.',
+        'cont.cardT': 'Direct Executive Desk', 'cont.cardD': 'Select the regional desk best suited to your location or target market.',
+        'form.titulo': 'Request a Tailored Quote', 'form.nomeL': 'Full name *', 'form.emailL': 'Email address *',
+        'form.whatsL': 'WhatsApp / Phone *', 'form.servL': 'Solution of interest', 'form.msgL': 'Project details *',
+        'form.destL': 'Route inquiry to:', 'form.btn': 'Submit & Continue on WhatsApp',
+        'foot.chamada': 'Ready to elevate your company’s digital infrastructure?',
+        'cookie.txt': 'We use essential and analytical cookies to optimize your experience under LGPD and GDPR regulations.',
+        'cookie.aceitar': 'Accept Cookies', 'cookie.recusar': 'Decline',
+        principais: [
+          {
+            badge: 'MOST POPULAR', icon: 'globe',
+            titulo: 'Institutional Websites & High-Converting Landing Pages',
+            desc: 'Bespoke design focused on brand authority and conversion. Ultra-fast loading, 100% responsive (mobile-first), optimized for Google Ads and SEO.',
+            itens: ['Instant loading and top Core Web Vitals scores', 'Persuasive copywriting and lead-focused UX', 'Native optimization for Google Ads, SEO, and GEO']
+          },
+          {
+            badge: 'ONLINE SALES', icon: 'shopping-bag',
+            titulo: 'Online Stores (High-Performance E-commerce)',
+            desc: 'Robust e-commerce platforms featuring frictionless checkout, automated shipping calculation, payment gateways, and management dashboard.',
+            itens: ['Streamlined checkout to minimize abandonment', 'Regional and international payment gateways', 'Centralized catalog, inventory, and order management']
+          },
+          {
+            badge: 'ZERO COMMISSIONS', icon: 'utensils-crossed',
+            titulo: 'Digital Menus & Interactive Catalogs',
+            desc: 'Customers select items and send structured orders directly to your WhatsApp with zero marketplace commissions.',
+            itens: ['Direct WhatsApp ordering with automated totals', 'Zero sales commissions or third-party fees', 'Instant updates for pricing and availability']
+          }
+        ],
+        ecossistema: [
+          { icon: 'bot', titulo: 'AI Agents & 24/7 WhatsApp Chatbots', desc: 'Intelligent customer service trained on your company data to qualify leads and schedule meetings automatically.' },
+          { icon: 'workflow', titulo: 'Process Integrations & Workflow Automation', desc: 'Seamless connections via APIs, n8n, Make, and Zapier linking web forms, CRM, and WhatsApp.' },
+          { icon: 'code-2', titulo: 'Custom Web Systems, Apps & BI Dashboards', desc: 'Tailored web platforms, online booking systems, Android/iOS mobile apps, KPI dashboards, and Micro-SaaS.' },
+          { icon: 'gauge', titulo: 'Performance, Technical SEO & Managed Care', desc: 'Speed optimization, conversion tracking (GA4/GTM/Pixel), and monthly managed hosting, SSL, and maintenance.' }
+        ],
+        faqs: [
+          { p: 'What is the delivery timeline for an Institutional Website or Landing Page?', r: 'A High-Converting Landing Page is typically delivered within 5 to 10 business days. Full websites or E-commerce take 15 to 30 business days.' },
+          { p: 'Are websites optimized for Google Ads and SEO?', r: 'Yes. We build with SSR/SSG architecture, 95+ PageSpeed scores, JSON-LD Schema, and Message Match to lower your cost per click.' },
+          { p: 'Does my company own the source code and domain?', r: '100%. Upon project completion, your company holds full ownership of the source code, digital assets, and domains.' }
+        ]
+      }
+    };
+
+    function renderDinamicos() {
+      const d = DADOS[idiomaAtual];
+
+      // Render Principais
+      const g1 = document.getElementById('grid-principais');
+      g1.innerHTML = d.principais.map(s => `
+        <article class="card-spotlight rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="card-icon-box w-12 h-12 rounded-xl bg-[#0052FF]/15 border border-[#00D2FF]/30 flex items-center justify-center">
+                <i data-lucide="${s.icon}" class="w-6 h-6 text-[#00D2FF]"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider bg-[#00D2FF]/15 text-[#00D2FF] border border-[#00D2FF]/30">${s.badge}</span>
+            </div>
+            <h4 class="text-lg sm:text-xl font-bold text-white leading-snug">${s.titulo}</h4>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">${s.desc}</p>
+            <ul class="mt-4 space-y-2 border-t border-slate-800/90 pt-4">
+              ${s.itens.map(it => `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#00D2FF] shrink-0 mt-0.5"></i><span>${it}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="mt-6 pt-3 grid grid-cols-2 gap-2">
+            <a href="https://wa.me/5516992596306?text=${encodeURIComponent(s.titulo)}" target="_blank" class="btn-cta-primary inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs">
+              ${WHATSAPP_SVG_DARK}<span>WhatsApp BR</span>
+            </a>
+            <a href="https://wa.me/34602055645?text=${encodeURIComponent(s.titulo)}" target="_blank" class="btn-cta-secondary inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs">
+              ${WHATSAPP_SVG_CYAN}<span>WhatsApp ES</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+
+      // Render Ecossistema
+      const g2 = document.getElementById('grid-ecossistema');
+      g2.innerHTML = d.ecossistema.map(s => `
+        <article class="card-spotlight rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex items-start gap-4">
+            <div class="card-icon-box w-11 h-11 rounded-xl bg-[#0052FF]/15 border border-[#00D2FF]/25 flex items-center justify-center shrink-0">
+              <i data-lucide="${s.icon}" class="w-5 h-5 text-[#00D2FF]"></i>
+            </div>
+            <div>
+              <h4 class="text-base sm:text-lg font-bold text-white">${s.titulo}</h4>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">${s.desc}</p>
+            </div>
+          </div>
+          <div class="mt-4 pl-0 sm:pl-15 flex flex-wrap gap-2.5">
+            <a href="https://wa.me/5516992596306?text=${encodeURIComponent(s.titulo)}" target="_blank" class="btn-cta-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
+              ${WHATSAPP_SVG_DARK}<span>WhatsApp BR</span>
+            </a>
+            <a href="https://wa.me/34602055645?text=${encodeURIComponent(s.titulo)}" target="_blank" class="btn-cta-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
+              ${WHATSAPP_SVG_CYAN}<span>WhatsApp ES</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+
+      // Render FAQ
+      const faqEl = document.getElementById('faq-list');
+      faqEl.innerHTML = d.faqs.map((item, i) => `
+        <div class="card-spotlight rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(${i})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="text-sm sm:text-base font-bold text-white">${item.p}</span>
+            <i data-lucide="chevron-down" id="faq-icon-${i}" class="w-5 h-5 text-[#00D2FF] shrink-0 transition-transform duration-300 ${i === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+          <div id="faq-body-${i}" class="${i === 0 ? '' : 'hidden'} px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            ${item.r}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function setLang(lang) {
+      idiomaAtual = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (DADOS[lang][key]) el.textContent = DADOS[lang][key];
+      });
+
+      ['es', 'pt', 'en'].forEach(code => {
+        const btn = document.getElementById('btn-lang-' + code);
+        if (btn) {
+          btn.className = code === lang
+            ? 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer'
+            : 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
+        }
+      });
+
+      renderDinamicos();
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById('faq-body-' + idx);
+      const icon = document.getElementById('faq-icon-' + idx);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function setDestino(dest) {
+      unidadeDestino = dest;
+      const btnEs = document.getElementById('dest-es');
+      const btnBr = document.getElementById('dest-br');
+      if (dest === 'ES') {
+        btnEs.className = 'py-2 px-4 rounded-xl text-xs sm:text-sm font-bold border bg-[#00D2FF]/20 border-[#00D2FF] text-white cursor-pointer';
+        btnBr.className = 'py-2 px-4 rounded-xl text-xs sm:text-sm font-bold border bg-[#050A14] border-slate-700 text-slate-400 hover:text-white cursor-pointer';
+      } else {
+        btnBr.className = 'py-2 px-4 rounded-xl text-xs sm:text-sm font-bold border bg-[#00D2FF]/20 border-[#00D2FF] text-white cursor-pointer';
+        btnEs.className = 'py-2 px-4 rounded-xl text-xs sm:text-sm font-bold border bg-[#050A14] border-slate-700 text-slate-400 hover:text-white cursor-pointer';
+      }
+    }
+
+    function enviarFormulario(e) {
+      e.preventDefault();
+      if (document.getElementById('hp_field').value !== '') return;
+
+      const nome = document.getElementById('f-nome').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const whats = document.getElementById('f-whats').value.trim();
+      const serv = document.getElementById('f-serv').value;
+      const msg = document.getElementById('f-msg').value.trim();
+      const fb = document.getElementById('form-feedback');
+
+      if (nome.length < 2 || !email.includes('@') || whats.length < 7 || msg.length < 4) {
+        fb.className = 'p-3 rounded-xl text-sm bg-red-950/70 border border-red-500/40 text-red-200';
+        fb.textContent = idiomaAtual === 'pt'
+          ? 'Por favor, preencha todos os campos obrigatórios corretamente.'
+          : 'Por favor, completa todos los campos obligatorios correctamente.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      fb.className = 'p-3 rounded-xl text-sm bg-emerald-950/70 border border-emerald-500/40 text-emerald-200';
+      fb.textContent = idiomaAtual === 'pt'
+        ? 'Validado! Redirecionando para o WhatsApp da NuvemGo...'
+        : '¡Validado! Abriendo canal directo de WhatsApp NuvemGo...';
+      fb.classList.remove('hidden');
+
+      const numero = unidadeDestino === 'BR' ? '5516992596306' : '34602055645';
+      const texto = `Hola NuvemGo (${unidadeDestino})!\n*Nombre:* ${nome}\n*Email:* ${email}\n*WhatsApp:* ${whats}\n*Servicio:* ${serv}\n*Proyecto:* ${msg}`;
+      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function fecharCookies() {
+      document.getElementById('cookie-banner').style.display = 'none';
+    }
+
+    function abrirModalLegal(tipo) {
+      const modal = document.getElementById('modal-legal');
+      const titulo = document.getElementById('modal-titulo');
+      const corpo = document.getElementById('modal-corpo');
+      if (tipo === 'priv') {
+        titulo.textContent = 'Política de Privacidad (LGPD & GDPR)';
+        corpo.innerHTML = '<p><strong>1. Protección de Datos:</strong> NuvemGo cumple con la Ley General de Protección de Datos de Brasil (LGPD - Ley 13.709/2018) y el Reglamento General de Protección de Datos de la Unión Europea (GDPR).</p><p><strong>2. Finalidad:</strong> Los datos enviados mediante formulario se utilizan exclusivamente para atención comercial y propuestas técnicas.</p><p><strong>3. Derechos:</strong> Puedes solicitar acceso o eliminación de datos vía WhatsApp (+55 16 99259-6306 / +34 602 055 645).</p>';
+      } else {
+        titulo.textContent = 'Términos y Condiciones de Uso';
+        corpo.innerHTML = '<p><strong>1. Propiedad Intelectual:</strong> La marca NuvemGo y su identidad visual están protegidas. En proyectos contratados, la titularidad del código fuente se transfiere al cliente según contrato.</p><p><strong>2. Alcance:</strong> Plazos y entregables se formalizan en propuesta técnica individual.</p>';
+      }
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function fecharModalLegal() {
+      document.getElementById('modal-legal').classList.add('hidden');
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Inicialização
+    renderDinamicos();
+  </script>
+</body>
+</html>
