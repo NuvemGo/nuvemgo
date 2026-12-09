@@ -160,14 +160,14 @@
 
   <!-- ==================== NAVBAR GLASSMORPHISM ==================== -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-[#050A14]/85 backdrop-blur-md border-b border-[#00D2FF]/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-2">
       
-      <!-- LOGO EXATA DA IMAGEM ENVIADA -->
-      <a href="#inicio" class="logo-group inline-flex items-center gap-3 select-none focus:outline-none">
-        <img src="logo-nuvemgo.png" alt="NuvemGo" class="h-10 w-auto rounded-md bg-white px-2 py-0.5 hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+      <!-- LOGO -->
+      <a href="#inicio" class="logo-group inline-flex items-center gap-2 sm:gap-3 select-none focus:outline-none shrink-0">
+        <img src="logo-nuvemgo.png" alt="NuvemGo" class="h-9 sm:h-10 w-auto rounded-md bg-white px-2 py-0.5 hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
         
-        <div class="inline-flex items-center gap-2.5">
-          <svg width="48" height="36" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <div class="inline-flex items-center gap-2 sm:gap-2.5">
+          <svg class="w-10 h-7 sm:w-12 sm:h-9" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <linearGradient id="ngLogoGrad" x1="10" y1="75" x2="108" y2="15" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#0044FF" />
@@ -183,7 +183,7 @@
             </g>
           </svg>
 
-          <span class="text-[26px] font-bold tracking-tight leading-none flex items-baseline">
+          <span class="text-[22px] sm:text-[26px] font-bold tracking-tight leading-none flex items-baseline">
             <span class="text-white">nuvem</span><span class="bg-gradient-to-r from-[#0052FF] to-[#00B8FF] bg-clip-text text-transparent font-extrabold">Go</span>
           </span>
         </div>
@@ -201,9 +201,9 @@
       <div class="hidden md:flex items-center gap-3.5">
         <div class="inline-flex items-center bg-[#0B1324] border border-[#00D2FF]/25 rounded-full p-1">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-[#00D2FF] ml-2 mr-1"></i>
-          <button onclick="setLang('es')" id="btn-lang-es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer">ES</button>
-          <button onclick="setLang('pt')" id="btn-lang-pt" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer">PT</button>
-          <button onclick="setLang('en')" id="btn-lang-en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer">EN</button>
+          <button type="button" onclick="setLang('es')" data-lang-code="es" class="lang-switch-btn px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer transition-colors">ES</button>
+          <button type="button" onclick="setLang('pt')" data-lang-code="pt" class="lang-switch-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer transition-colors">PT</button>
+          <button type="button" onclick="setLang('en')" data-lang-code="en" class="lang-switch-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer transition-colors">EN</button>
         </div>
 
         <a href="#contato" class="btn-cta-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm">
@@ -212,13 +212,21 @@
         </a>
       </div>
 
-      <!-- Botão Mobile -->
-      <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-200 hover:text-[#00D2FF] hover:bg-[#0B1324]" aria-label="Menu">
-        <i data-lucide="menu" class="w-6 h-6"></i>
-      </button>
+      <!-- Controles Mobile: Seletor de Idioma FORA do menu + Botão 3 riscos -->
+      <div class="flex md:hidden items-center gap-1.5">
+        <div class="inline-flex items-center bg-[#0B1324] border border-[#00D2FF]/30 rounded-full p-0.5" aria-label="Seleccionar idioma">
+          <button type="button" onclick="setLang('es')" data-lang-code="es" class="lang-switch-btn px-2 py-1 rounded-full text-[11px] font-extrabold bg-[#00D2FF] text-[#050A14] cursor-pointer transition-colors">ES</button>
+          <button type="button" onclick="setLang('pt')" data-lang-code="pt" class="lang-switch-btn px-2 py-1 rounded-full text-[11px] font-extrabold text-slate-300 hover:text-white cursor-pointer transition-colors">PT</button>
+          <button type="button" onclick="setLang('en')" data-lang-code="en" class="lang-switch-btn px-2 py-1 rounded-full text-[11px] font-extrabold text-slate-300 hover:text-white cursor-pointer transition-colors">EN</button>
+        </div>
+
+        <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-200 hover:text-[#00D2FF] hover:bg-[#0B1324]" aria-label="Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
     </div>
 
-    <!-- Menu Mobile -->
+    <!-- Menu Mobile (Links + CTA) -->
     <div id="mobile-menu" class="hidden md:hidden bg-[#050A14]/98 backdrop-blur-xl border-b border-[#00D2FF]/20 px-4 pt-3 pb-5 space-y-3">
       <nav class="flex flex-col space-y-2">
         <a href="#inicio" onclick="toggleMobileMenu()" data-i18n="nav.inicio" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Inicio</a>
@@ -226,14 +234,6 @@
         <a href="#servicos" onclick="toggleMobileMenu()" data-i18n="nav.servicos" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Servicios</a>
         <a href="#contato" onclick="toggleMobileMenu()" data-i18n="nav.contato" class="py-1.5 text-base font-medium text-slate-100 hover:text-[#00D2FF]">Contacto</a>
       </nav>
-      <div class="pt-2.5 border-t border-slate-800 flex items-center justify-between">
-        <span class="text-xs text-slate-400 uppercase font-bold">Idioma</span>
-        <div class="inline-flex items-center bg-[#0B1324] border border-[#00D2FF]/25 rounded-full p-1">
-          <button onclick="setLang('es')" class="m-lang-btn px-3 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14]">ES</button>
-          <button onclick="setLang('pt')" class="m-lang-btn px-3 py-1 rounded-full text-xs font-bold text-slate-300">PT</button>
-          <button onclick="setLang('en')" class="m-lang-btn px-3 py-1 rounded-full text-xs font-bold text-slate-300">EN</button>
-        </div>
-      </div>
       <a href="#contato" onclick="toggleMobileMenu()" class="btn-cta-primary w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm">
         <span data-i18n="nav.cta">Iniciar Proyecto</span>
         <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
@@ -267,7 +267,6 @@
       <!-- CTAs Regionais de Alto Contraste com Ícone Original do WhatsApp -->
       <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <a href="https://wa.me/5516992596306?text=Hola%20NuvemGo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20propuesta%20web." target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base">
-          <!-- Ícone Oficial WhatsApp -->
           <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
           </svg>
@@ -275,7 +274,6 @@
         </a>
 
         <a href="https://wa.me/34602055645?text=Hola%20NuvemGo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20propuesta%20web." target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base">
-          <!-- Ícone Oficial WhatsApp -->
           <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
           </svg>
@@ -406,7 +404,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <!-- Canais Diretos com Ícones Originais WhatsApp e Instagram -->
+        <!-- Canais Diretos -->
         <div class="lg:col-span-5">
           <div class="card-spotlight rounded-2xl p-6 sm:p-7">
             <h3 data-i18n="cont.cardT" class="text-xl font-bold text-white">Atención Ejecutiva Directa</h3>
@@ -414,7 +412,6 @@
 
             <div class="mt-6 space-y-3">
               <a href="https://wa.me/5516992596306" target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm">
-                <!-- Ícone Oficial WhatsApp -->
                 <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
                 </svg>
@@ -422,7 +419,6 @@
               </a>
 
               <a href="https://wa.me/34602055645" target="_blank" rel="noopener noreferrer" class="btn-cta-primary w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm">
-                <!-- Ícone Oficial WhatsApp -->
                 <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
                 </svg>
@@ -430,7 +426,6 @@
               </a>
 
               <a href="https://www.instagram.com/nuvemgoweb/" target="_blank" rel="noopener noreferrer" class="btn-cta-secondary w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm">
-                <!-- Ícone Oficial Instagram -->
                 <svg class="w-5 h-5 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
@@ -445,17 +440,16 @@
           <form onsubmit="enviarFormulario(event)" novalidate class="card-spotlight rounded-2xl p-6 sm:p-8 space-y-4">
             <h3 data-i18n="form.titulo" class="text-xl font-bold text-white">Solicitar Presupuesto a Medida</h3>
 
-            <!-- Honeypot oculto -->
             <input type="text" id="hp_field" name="website_url_check" class="hidden" tabindex="-1" autocomplete="off" />
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label data-i18n="form.nomeL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nombre completo *</label>
-                <input id="f-nome" type="text" required placeholder="Anni Bruchmann" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+                <input id="f-nome" type="text" required placeholder="Carlos Mendoza" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
               </div>
               <div>
                 <label data-i18n="form.emailL" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Correo electrónico *</label>
-                <input id="f-email" type="email" required placeholder="anni@empresa.com" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+                <input id="f-email" type="email" required placeholder="carlos@empresa.com" class="w-full px-4 py-2.5 rounded-xl bg-[#050A14] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
               </div>
             </div>
 
@@ -526,14 +520,12 @@
 
         <div class="flex flex-col sm:flex-row gap-3 shrink-0">
           <a href="https://wa.me/5516992596306" target="_blank" rel="noopener noreferrer" class="btn-cta-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm">
-            <!-- Ícone Oficial WhatsApp -->
             <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
             </svg>
             <span>WhatsApp Brasil</span>
           </a>
           <a href="https://wa.me/34602055645" target="_blank" rel="noopener noreferrer" class="btn-cta-secondary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm">
-            <!-- Ícone Oficial WhatsApp -->
             <svg class="w-4 h-4 fill-[#00D2FF] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
             </svg>
@@ -586,17 +578,17 @@
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Legal & Compliance</h3>
           <ul class="space-y-2">
-            <li><button onclick="abrirModalLegal('priv')" class="hover:text-[#00D2FF] cursor-pointer">Política de Privacidad (LGPD/GDPR)</button></li>
-            <li><button onclick="abrirModalLegal('termos')" class="hover:text-[#00D2FF] cursor-pointer">Términos de Uso</button></li>
+            <li><button type="button" onclick="abrirModalLegal('priv')" class="hover:text-[#00D2FF] cursor-pointer">Política de Privacidad (LGPD/GDPR)</button></li>
+            <li><button type="button" onclick="abrirModalLegal('termos')" class="hover:text-[#00D2FF] cursor-pointer">Términos de Uso</button></li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Idioma</h3>
           <div class="flex flex-wrap gap-2">
-            <button onclick="setLang('es')" class="f-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer">ES</button>
-            <button onclick="setLang('pt')" class="f-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer">PT</button>
-            <button onclick="setLang('en')" class="f-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer">EN</button>
+            <button type="button" onclick="setLang('es')" data-lang-code="es" class="lang-footer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer transition-colors">ES</button>
+            <button type="button" onclick="setLang('pt')" data-lang-code="pt" class="lang-footer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer transition-colors">PT</button>
+            <button type="button" onclick="setLang('en')" data-lang-code="en" class="lang-footer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer transition-colors">EN</button>
           </div>
         </div>
       </div>
@@ -619,8 +611,8 @@
           Utilizamos cookies esenciales y analíticas para optimizar tu experiencia bajo normativas LGPD y GDPR.
         </p>
         <div class="mt-3 flex items-center gap-2.5">
-          <button onclick="fecharCookies()" data-i18n="cookie.aceitar" class="btn-cta-primary px-3.5 py-1.5 rounded-lg text-xs cursor-pointer">Aceptar Cookies</button>
-          <button onclick="fecharCookies()" data-i18n="cookie.recusar" class="btn-cta-secondary px-3.5 py-1.5 rounded-lg text-xs cursor-pointer">Rechazar</button>
+          <button type="button" onclick="fecharCookies()" data-i18n="cookie.aceitar" class="btn-cta-primary px-3.5 py-1.5 rounded-lg text-xs cursor-pointer">Aceptar Cookies</button>
+          <button type="button" onclick="fecharCookies()" data-i18n="cookie.recusar" class="btn-cta-secondary px-3.5 py-1.5 rounded-lg text-xs cursor-pointer">Rechazar</button>
         </div>
       </div>
     </div>
@@ -631,7 +623,7 @@
     <div class="bg-[#0B1324] border border-[#00D2FF]/30 rounded-2xl max-w-2xl w-full p-6 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800">
         <h3 id="modal-titulo" class="text-lg font-bold text-white">Política de Privacidad</h3>
-        <button onclick="fecharModalLegal()" class="text-slate-400 hover:text-white cursor-pointer">
+        <button type="button" onclick="fecharModalLegal()" class="text-slate-400 hover:text-white cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -642,7 +634,7 @@
   <!-- ==================== SCRIPTS INTERATIVOS E DICIONÁRIO TRILÍNGUE ==================== -->
   <script>
     /* ============================================================================
-       1. ANIMAÇÃO DE FUNDO INTERATIVA EM CANVAS (REDE NEURAL / CONSTELAÇÃO TECH)
+       1. ANIMAÇÃO DE FUNDO INTERATIVA EM CANVAS
        ============================================================================ */
     (function initInteractiveBackground() {
       const canvas = document.getElementById('bg-interactive-canvas');
@@ -652,11 +644,7 @@
       let width = (canvas.width = window.innerWidth);
       let height = (canvas.height = window.innerHeight);
 
-      const mouse = {
-        x: null,
-        y: null,
-        radius: 170
-      };
+      const mouse = { x: null, y: null, radius: 170 };
 
       window.addEventListener('mousemove', (e) => {
         mouse.x = e.clientX;
@@ -708,9 +696,7 @@
         draw() {
           ctx.beginPath();
           ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          ctx.fillStyle = this.isCyan
-            ? 'rgba(0, 210, 255, 0.72)'
-            : 'rgba(0, 82, 255, 0.85)';
+          ctx.fillStyle = this.isCyan ? 'rgba(0, 210, 255, 0.72)' : 'rgba(0, 82, 255, 0.85)';
           ctx.fill();
         }
       }
@@ -727,10 +713,7 @@
         ctx.clearRect(0, 0, width, height);
 
         if (mouse.x !== null && mouse.y !== null) {
-          const glow = ctx.createRadialGradient(
-            mouse.x, mouse.y, 0,
-            mouse.x, mouse.y, mouse.radius * 1.15
-          );
+          const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, mouse.radius * 1.15);
           glow.addColorStop(0, 'rgba(0, 210, 255, 0.11)');
           glow.addColorStop(0.5, 'rgba(0, 82, 255, 0.04)');
           glow.addColorStop(1, 'rgba(5, 10, 20, 0)');
@@ -1061,13 +1044,27 @@
         if (DADOS[lang][key]) el.textContent = DADOS[lang][key];
       });
 
-      ['es', 'pt', 'en'].forEach(code => {
-        const btn = document.getElementById('btn-lang-' + code);
-        if (btn) {
-          btn.className = code === lang
-            ? 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer'
-            : 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
+      // Atualiza estado ativo visual em TODOS os seletores (Mobile Topo + Desktop Topo)
+      document.querySelectorAll('.lang-switch-btn').forEach(btn => {
+        const code = btn.getAttribute('data-lang-code');
+        const isMobile = btn.closest('.md\\:hidden') !== null;
+        if (code === lang) {
+          btn.className = isMobile
+            ? 'lang-switch-btn px-2 py-1 rounded-full text-[11px] font-extrabold bg-[#00D2FF] text-[#050A14] cursor-pointer transition-colors'
+            : 'lang-switch-btn px-2.5 py-1 rounded-full text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer transition-colors';
+        } else {
+          btn.className = isMobile
+            ? 'lang-switch-btn px-2 py-1 rounded-full text-[11px] font-extrabold text-slate-300 hover:text-white cursor-pointer transition-colors'
+            : 'lang-switch-btn px-2.5 py-1 rounded-full text-xs font-bold text-slate-300 hover:text-white cursor-pointer transition-colors';
         }
+      });
+
+      // Atualiza estado ativo visual nos botões do rodapé
+      document.querySelectorAll('.lang-footer-btn').forEach(btn => {
+        const code = btn.getAttribute('data-lang-code');
+        btn.className = code === lang
+          ? 'lang-footer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#00D2FF] text-[#050A14] cursor-pointer transition-colors'
+          : 'lang-footer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B1324] text-slate-300 border border-slate-800 cursor-pointer transition-colors';
       });
 
       renderDinamicos();
